@@ -61,20 +61,34 @@ POW_CALLS = 20_000    # вызовов binary_pow на один замер: ин
 
 def array_sum(a: list[int]) -> int:
     """Сумма элементов массива. Ожидаемая сложность: TODO (обосновать в отчёте)."""
-    # TODO: реализовать циклом
-    raise NotImplementedError
+    s = 0
+    for num in (a):
+        s += num
+    return s
+
+    
 
 
 def array_max(a: list[int]) -> int:
     """Максимум массива (массив непуст). Ожидаемая сложность: TODO."""
-    # TODO: реализовать циклом
-    raise NotImplementedError
+    if not a:
+        raise ValueError("array_max: массив пуст")
+    m = a[0]
+    for num in a[1:]:
+        if num > m:
+            m = num
+    return m
 
 
 def count_equal_pairs(a: list[int]) -> int:
     """Число пар (i, j), i < j, таких что a[i] == a[j]. Ожидаемая сложность: TODO."""
-    # TODO: реализовать двойным циклом
-    raise NotImplementedError
+    count = 0
+    n = len(a)
+    for i in range(n):
+        for j in range(i + 1, n):
+            if a[i] == a[j]:
+                count += 1
+    return count
 
 
 def binary_pow(x: int, n: int, mod: int | None = None) -> int:
@@ -84,7 +98,30 @@ def binary_pow(x: int, n: int, mod: int | None = None) -> int:
     """
     # TODO: реализовать через квадрирование; при mod применять % mod после
     # каждого умножения
-    raise NotImplementedError
+    res = 1
+    if mod is None:
+        base = x
+    else:
+        base = x % mod
+    
+    while n > 0:
+        if n % 2 == 1:
+            if mod is None:
+                res *= base
+                n -= 1
+            else:
+                res = (res * base) % mod
+                n -= 1
+        else:
+            if mod is None:
+                base *= base
+                n //= 2
+            else:
+                base = (base * base) % mod
+                n //= 2
+
+    return res 
+
 
 
 # ---------------------------------------------------------------------------
