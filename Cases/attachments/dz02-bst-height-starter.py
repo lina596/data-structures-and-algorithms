@@ -40,8 +40,23 @@ def insert_iter(root: Node | None, key: int) -> Node:
 
     Дубликаты игнорируются (ключи в эксперименте уникальны).
     """
-    # TODO: спуститься от корня циклом до свободной позиции и подвесить узел
-    raise NotImplementedError
+    if root is None:
+        return Node(key)
+
+    current = root
+    while True:
+        if key < current.key:
+            if current.left is None:
+                current.left = Node(key)
+                return root
+            current = current.left
+        elif key > current.key:
+            if current.right is None:
+                current.right = Node(key)
+                return root
+            current = current.right
+        else:
+            return root
 
 
 def build_bst(keys: list[int]) -> Node | None:
@@ -63,32 +78,76 @@ def tree_height(root: Node | None) -> int:
     Пустое дерево: -1; один узел: 0. Реализовать итеративно
     (обход в ширину или в глубину с явным стеком/очередью).
     """
-    # TODO: реализовать итеративный обход с отслеживанием глубины
-    raise NotImplementedError
+    if root is None:
+        return -1
+
+    height = 0
+    stack = [(root, 0)]
+    while stack:
+        node, depth = stack.pop()
+        height = max(height, depth)
+        if node.left is not None:
+            stack.append((node.left, depth + 1))
+        if node.right is not None:
+            stack.append((node.right, depth + 1))
+    return height
 
 
 def sum_depths(root: Node | None) -> int:
     """Сумма глубин всех узлов (глубина корня — 0). Итеративно."""
-    # TODO: обойти дерево, накапливая глубину каждого узла
-    raise NotImplementedError
+    if root is None:
+        return 0
+
+    total = 0
+    stack = [(root, 0)]
+    while stack:
+        node, depth = stack.pop()
+        total += depth
+        if node.left is not None:
+            stack.append((node.left, depth + 1))
+        if node.right is not None:
+            stack.append((node.right, depth + 1))
+    return total
 
 
 def count_nodes(root: Node | None) -> int:
     """Число узлов дерева. Итеративно."""
-    # TODO: реализовать подсчёт узлов
-    raise NotImplementedError
+    if root is None:
+        return 0
+
+    count = 0
+    stack = [root]
+    while stack:
+        node = stack.pop()
+        count += 1
+        if node.left is not None:
+            stack.append(node.left)
+        if node.right is not None:
+            stack.append(node.right)
+    return count
 
 
 def avg_depth(root: Node | None) -> float:
     """Средняя глубина узла: sum_depths / count_nodes (0.0 для пустого)."""
-    # TODO: выразить через sum_depths и count_nodes, обработать пустое дерево
-    raise NotImplementedError
+    count = count_nodes(root)
+    if count == 0:
+        return 0.0
+    return sum_depths(root) / count
 
 
 def inorder_keys(root: Node | None) -> list[int]:
     """Ключи in-order-обхода (итеративно, с явным стеком) — для верификации."""
-    # TODO: реализовать итеративный in-order
-    raise NotImplementedError
+    keys = []
+    stack = []
+    current = root
+    while current is not None or stack:
+        while current is not None:
+            stack.append(current)
+            current = current.left
+        current = stack.pop()
+        keys.append(current.key)
+        current = current.right
+    return keys
 
 
 # ---------------------------------------------------------------------------
@@ -176,13 +235,59 @@ def run_experiment(seed: int) -> None:
         print(f"{n:>7} {tree_height(root_rand):>8} "
               f"{avg_depth(root_rand):>8.1f} {tree_height(root_ord):>8} "
               f"{avg_depth(root_ord):>8.1f} {math.log2(n):>8.1f}")
-        # TODO: замерить bench_search для обоих деревьев на одинаковых
-        #       запросах и включить сравнение времени в отчёт
-    # TODO: построить графики h(n) для обоих потоков на фоне log2(n) и n
-    #       (matplotlib) и включить их в отчёт
-    # TODO: в отчёте объяснить деградацию операций до O(n), привести справку
-    #       об AVL (высота <= 1.44*log2(n), цена балансировки) и
-    #       вывод-рекомендацию о выборе структуры
+        if n == SIZES[0]:
+            measurements = []
+            query_rng = random.Random(seed)
+
+        # У деревьев разные наборы ключей. Берём запросы из их пересечения.
+        common_keys = [key for key in inorder_keys(root_rand) if 1 <= key <= n]
+        if common_keys:
+            queries = query_rng.choices(common_keys, k=100)
+            query_type = "найдены в обоих деревьях"
+        else:
+            queries = query_rng.sample(range(10 * n, 11 * n), 100)
+            query_type = "отсутствуют в обоих деревьях"
+        rand_ms = 1000 * bench_search(root_rand, queries)
+        ord_ms = 1000 * bench_search(root_ord, queries)
+        print(f"        100 запросов ({query_type}): "
+              f"случ. {rand_ms:.3f} мс, упор. {ord_ms:.3f} мс")
+        measurements.append((
+            tree_height(root_rand), avg_depth(root_rand),
+            tree_height(root_ord), avg_depth(root_ord),
+        ))
+
+    import matplotlib
+
+    matplotlib.use("Agg")
+    from matplotlib import pyplot as plt
+    from pathlib import Path
+
+    h_rand, d_rand, h_ord, d_ord = zip(*measurements)
+    log_sizes = [math.log2(n) for n in SIZES]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.5), layout="constrained")
+    for ax, title, random_values, ordered_values in (
+        (axes[0], "Высота дерева", h_rand, h_ord),
+        (axes[1], "Средняя глубина", d_rand, d_ord),
+    ):
+        ax.loglog(SIZES, log_sizes, "--", label="log₂(n)")
+        ax.loglog(SIZES, SIZES, "--", label="n")
+        ax.loglog(SIZES, random_values, "o-", label="Случайный поток")
+        ax.loglog(SIZES, ordered_values, "s:", label="Упорядоченный поток")
+        ax.set(title=title, xlabel="Размер дерева n", ylabel="Рёбра")
+        ax.grid(True, alpha=0.25)
+        ax.legend()
+
+    plot_path = Path(__file__).with_name("dz02-bst-height-starter.png")
+    fig.savefig(plot_path, dpi=180)
+    plt.close(fig)
+    print(f"Графики: {plot_path}")
+
+    # Возрастающие вставки образуют цепочку высотой n−1. Операции
+    # insert, search и delete идут по пути в дереве и стоят O(n)
+    # в худшем случае. AVL поддерживает разность высот поддеревьев
+    # не более 1 с помощью поворотов и хранит высоту или баланс узлов.
+    # Высота AVL ограничена 1,44·log₂(n) + O(1). Обычного BST хватает
+    # при случайном порядке вставок, а AVL даёт гарантию O(log n).
 
 
 def main() -> None:
