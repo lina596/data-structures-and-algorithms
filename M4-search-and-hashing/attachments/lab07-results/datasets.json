@@ -1,0 +1,188 @@
+{
+  "seed": 36,
+  "variant": 6,
+  "repeats": 5,
+  "comparison_count": "character comparisons including preprocessing",
+  "cases": [
+    {
+      "experiment": "pattern_length",
+      "text": "small_ab",
+      "n": 100000,
+      "m": 4,
+      "pattern": "aabb",
+      "text_sha256": "768fde17c41f5ad111d01be1c10ece0eb91663deca5485f09b3f2ed167c9d31d",
+      "occurrences": 6370
+    },
+    {
+      "experiment": "pattern_length",
+      "text": "small_ab",
+      "n": 100000,
+      "m": 8,
+      "pattern": "abbabbba",
+      "text_sha256": "eaa3fb49a09a2fcd3b4fc81308d7a4f0348747fe230b691f207e925e950830cd",
+      "occurrences": 402
+    },
+    {
+      "experiment": "pattern_length",
+      "text": "small_ab",
+      "n": 100000,
+      "m": 16,
+      "pattern": "abbbbbaababaabaa",
+      "text_sha256": "f3b824678c10ccf98b76ee7d35005a5bd569c0b785ecd7e0bd0ed0f413f42f04",
+      "occurrences": 6
+    },
+    {
+      "experiment": "pattern_length",
+      "text": "small_ab",
+      "n": 100000,
+      "m": 32,
+      "pattern": "abaabaabbbbabbbbbbabbbbaaababaab",
+      "text_sha256": "ea5c36dd3b2dae5088bd02677e4e8da0e9af5b1225aa2d06c7c29fa680c00201",
+      "occurrences": 6
+    },
+    {
+      "experiment": "pattern_length",
+      "text": "small_ab",
+      "n": 100000,
+      "m": 64,
+      "pattern": "babbaababbbaabababbbabbaabaababbaabaaababbabbbbabaababaaaaabaaba",
+      "text_sha256": "03e69319672a810460b6a85652c3842cd94b7f1154b638e8cea51857e5edb198",
+      "occurrences": 6
+    },
+    {
+      "experiment": "text_length",
+      "text": "small_ab",
+      "n": 1000,
+      "m": 16,
+      "pattern": "aabbbaaaabbbbbbb",
+      "text_sha256": "0a124761172fc16fd64cee0bd34e2133dcf4cd5ac8c007ff50d40b5b53beece7",
+      "occurrences": 6
+    },
+    {
+      "experiment": "text_length",
+      "text": "small_ab",
+      "n": 3000,
+      "m": 16,
+      "pattern": "bbbababbaabbaabb",
+      "text_sha256": "9adcd91f92d788bf55fd7313093792f84b644f0ee878405373b7489c3be2c873",
+      "occurrences": 7
+    },
+    {
+      "experiment": "text_length",
+      "text": "small_ab",
+      "n": 10000,
+      "m": 16,
+      "pattern": "babaabaaaaabaabb",
+      "text_sha256": "0a7ded52487f1a09047103c84c45ab620bd873cb3ce00ed38e2a4c662aad3153",
+      "occurrences": 6
+    },
+    {
+      "experiment": "text_length",
+      "text": "small_ab",
+      "n": 30000,
+      "m": 16,
+      "pattern": "aaaabbababbbbaaa",
+      "text_sha256": "9e86feede385e8998b41cf80be93629c165225cadfd92c909e7ddc997b506ed0",
+      "occurrences": 6
+    },
+    {
+      "experiment": "text_length",
+      "text": "small_ab",
+      "n": 100000,
+      "m": 16,
+      "pattern": "baaabababababaab",
+      "text_sha256": "462b9855b0790f193b73fa862f83557f0edd8f5496bedf1c73f182195af8c4df",
+      "occurrences": 9
+    },
+    {
+      "experiment": "pattern_length",
+      "text": "natural_like",
+      "n": 100000,
+      "m": 4,
+      "pattern": " ind",
+      "text_sha256": "0bcab624f2daf1a8898182b6ddebc50d7d317cdeafcaf3eaddf7d44e5bffaf28",
+      "occurrences": 1031
+    },
+    {
+      "experiment": "pattern_length",
+      "text": "natural_like",
+      "n": 100000,
+      "m": 8,
+      "pattern": "stem pac",
+      "text_sha256": "5ddab9c8c1851cbf5e46cbdf5ad9b191e9a568ed1196fc3f1563f26801adb2bc",
+      "occurrences": 67
+    },
+    {
+      "experiment": "pattern_length",
+      "text": "natural_like",
+      "n": 100000,
+      "m": 16,
+      "pattern": " error event ser",
+      "text_sha256": "b25ca42f7ca814b8d963015039e5563e8f0b38bc9d0468bd218115afd5cf8eba",
+      "occurrences": 11
+    },
+    {
+      "experiment": "pattern_length",
+      "text": "natural_like",
+      "n": 100000,
+      "m": 32,
+      "pattern": " server signal buffer error buff",
+      "text_sha256": "97adc88a908fee0a9d168c7d47bd6b000536f2dfb064158257eeed9c36cba2ca",
+      "occurrences": 6
+    },
+    {
+      "experiment": "pattern_length",
+      "text": "natural_like",
+      "n": 100000,
+      "m": 64,
+      "pattern": " packet search search system signal index stream index error log",
+      "text_sha256": "5e66da4490bb54e2304064f12c20152a4c71aa03361c301c713b7600dbc46dc2",
+      "occurrences": 6
+    },
+    {
+      "experiment": "text_length",
+      "text": "natural_like",
+      "n": 1000,
+      "m": 16,
+      "pattern": " data stream ser",
+      "text_sha256": "59ebd6d1aa0d358774340f6f28a8d207decb7e4c6acdc610e0550798e107a993",
+      "occurrences": 6
+    },
+    {
+      "experiment": "text_length",
+      "text": "natural_like",
+      "n": 3000,
+      "m": 16,
+      "pattern": "tem pattern log ",
+      "text_sha256": "7c5d9a14dfe075d7d33476c0a51dec4ade97ed41e7148f74f6705633d6b5c555",
+      "occurrences": 6
+    },
+    {
+      "experiment": "text_length",
+      "text": "natural_like",
+      "n": 10000,
+      "m": 16,
+      "pattern": "rch hash signal ",
+      "text_sha256": "6f92c3bd84649346d6e617ff8bddc9ed96c9f14bbeccfcb7096c57500e837df2",
+      "occurrences": 6
+    },
+    {
+      "experiment": "text_length",
+      "text": "natural_like",
+      "n": 30000,
+      "m": 16,
+      "pattern": "ream packet serv",
+      "text_sha256": "9e6e1ff5b875a22b4e2ba81f08e2561c8035b928ee3b1fdb3ca622a119bcc4ca",
+      "occurrences": 9
+    },
+    {
+      "experiment": "text_length",
+      "text": "natural_like",
+      "n": 100000,
+      "m": 16,
+      "pattern": "ream error index",
+      "text_sha256": "7e5b31037278f02ec7b5d90601d77b1d9faf40a31bb6c2d84818961feee282a4",
+      "occurrences": 9
+    }
+  ]
+}

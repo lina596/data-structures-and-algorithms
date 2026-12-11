@@ -1,0 +1,86 @@
+[
+  {
+    "n": 1000,
+    "m": 64,
+    "algorithm": "naive",
+    "matches": 937,
+    "comparisons": 59968
+  },
+  {
+    "n": 1000,
+    "m": 64,
+    "algorithm": "kmp",
+    "matches": 937,
+    "comparisons": 1063
+  },
+  {
+    "n": 1000,
+    "m": 64,
+    "algorithm": "rabin_karp",
+    "matches": 937,
+    "comparisons": 59968
+  },
+  {
+    "n": 1000,
+    "m": 64,
+    "algorithm": "boyer_moore",
+    "matches": 937,
+    "comparisons": 60031
+  },
+  {
+    "n": 3000,
+    "m": 64,
+    "algorithm": "naive",
+    "matches": 2937,
+    "comparisons": 187968
+  },
+  {
+    "n": 3000,
+    "m": 64,
+    "algorithm": "kmp",
+    "matches": 2937,
+    "comparisons": 3063
+  },
+  {
+    "n": 3000,
+    "m": 64,
+    "algorithm": "rabin_karp",
+    "matches": 2937,
+    "comparisons": 187968
+  },
+  {
+    "n": 3000,
+    "m": 64,
+    "algorithm": "boyer_moore",
+    "matches": 2937,
+    "comparisons": 188031
+  },
+  {
+    "n": 10000,
+    "m": 64,
+    "algorithm": "naive",
+    "matches": 9937,
+    "comparisons": 635968
+  },
+  {
+    "n": 10000,
+    "m": 64,
+    "algorithm": "kmp",
+    "matches": 9937,
+    "comparisons": 10063
+  },
+  {
+    "n": 10000,
+    "m": 64,
+    "algorithm": "rabin_karp",
+    "matches": 9937,
+    "comparisons": 635968
+  },
+  {
+    "n": 10000,
+    "m": 64,
+    "algorithm": "boyer_moore",
+    "matches": 9937,
+    "comparisons": 636031
+  }
+]

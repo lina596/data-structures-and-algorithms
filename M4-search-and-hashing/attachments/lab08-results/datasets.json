@@ -1,0 +1,41 @@
+{
+  "seed": 36,
+  "variant": 6,
+  "repeats": 5,
+  "capacity": 4096,
+  "get_batch": 1000,
+  "new_put_batch": 64,
+  "rehash_in_benchmark": false,
+  "cases": [
+    {
+      "target_alpha": 0.1,
+      "n": 409,
+      "keys_sha256": "10964be19b70e4df4254ce02f09139b29413f44abf9a6eea91d5128650059453"
+    },
+    {
+      "target_alpha": 0.25,
+      "n": 1024,
+      "keys_sha256": "ee2b3559696eb6db0c76e045cb9842592353807bcf0b987ee8e8e9ee741170f8"
+    },
+    {
+      "target_alpha": 0.5,
+      "n": 2048,
+      "keys_sha256": "363c1356ed2df80b8ab4bf5db6d5b7cd06ca2b62d11c6a12e6ff3a355efeba87"
+    },
+    {
+      "target_alpha": 0.75,
+      "n": 3072,
+      "keys_sha256": "654ca988f97bfbada0046019c2b4a478676428eda6e4008576e6cf6468c313d8"
+    },
+    {
+      "target_alpha": 1.0,
+      "n": 4096,
+      "keys_sha256": "c0c43fa9c0ba255a752008f721f606a82640bd707e256cd93af0c43e6ebd64fb"
+    },
+    {
+      "target_alpha": 2.0,
+      "n": 8192,
+      "keys_sha256": "73f8b55e22a2758ac820a7d686d5a9c53355ea3a0f12613284f5b11de936472b"
+    }
+  ]
+}

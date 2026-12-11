@@ -1,0 +1,24 @@
+{
+  "seed": 36,
+  "key_sha256": "a34604544aea42ff0fee053699b7f3d3048c6748c0b372679a3d7027190af19d",
+  "summaries": [
+    {
+      "hash": "poly_hash",
+      "n": 2000,
+      "capacity": 512,
+      "alpha": 3.90625,
+      "maximum": 10,
+      "empty": 8,
+      "mean": 3.90625
+    },
+    {
+      "hash": "bad_hash",
+      "n": 2000,
+      "capacity": 512,
+      "alpha": 3.90625,
+      "maximum": 90,
+      "empty": 486,
+      "mean": 3.90625
+    }
+  ]
+}
