@@ -31,7 +31,15 @@ def linear_search(a: list[int], key: int) -> tuple[int, int]:
     Ожидаемая сложность: TODO (обосновать в отчёте).
     """
     # TODO: реализовать проход слева направо со счётчиком сравнений
-    raise NotImplementedError
+    comparisons = 0
+
+    for i in range(len(a)):
+        comparisons += 1
+        if key == a[i]:
+            return i, comparisons
+    return -1, comparisons
+            
+        
 
 
 def binary_search(a: list[int], key: int) -> tuple[int, int]:
@@ -44,7 +52,23 @@ def binary_search(a: list[int], key: int) -> tuple[int, int]:
     """
     # TODO: реализовать через инвариант границ lo <= hi (или lo < hi — но
     # TODO: тогда согласовать вычисление mid и сужение отрезка!)
-    raise NotImplementedError
+    comparisons = 0
+    lo = 0
+    hi = len(a) - 1
+
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        comparisons += 1
+        if key == a[mid]:
+            return mid, comparisons
+
+        comparisons += 1
+        if key < a[mid]:
+            hi = mid - 1
+        else:
+            lo = mid + 1
+
+    return -1, comparisons
 
 
 def interpolation_search(a: list[int], key: int) -> tuple[int, int]:
@@ -56,8 +80,29 @@ def interpolation_search(a: list[int], key: int) -> tuple[int, int]:
     key за пределы [a[lo], a[hi]]. Средняя сложность на равномерных данных: TODO.
     """
     # TODO: реализовать с зондом по формуле интерполяции и счётчиком сравнений
-    raise NotImplementedError
-
+    comparisons = 0
+    lo = 0
+    hi = len(a) - 1
+    while lo <= hi:
+        comparisons += 1
+        if key < a[lo]:
+            return -1, comparisons
+        comparisons += 1
+        if key > a[hi]:
+            return -1, comparisons
+        comparisons += 1
+        if a[lo] == a[hi]:
+            return lo, comparisons
+        mid = lo + (key - a[lo]) * (hi - lo) // (a[hi] - a[lo])
+        comparisons += 1
+        if key == a[mid]:
+            return mid, comparisons
+        comparisons += 1 
+        if key < a[mid]:
+            hi = mid - 1
+        else: 
+            lo = mid + 1
+    return -1, comparisons
 
 # ---------------------------------------------------------------------------
 # 2. Данные по варианту: два распределения, присутствующие/отсутствующие ключи

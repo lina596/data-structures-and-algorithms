@@ -38,7 +38,10 @@ class BST:
 
     Инвариант: для каждого узла все ключи левого поддерева меньше key,
     все ключи правого — больше. Ожидаемая сложность операций: TODO
-    (выразить через высоту h и обосновать в отчёте).
+    insert, search и delete — O(h),
+    где h — высота дерева: операции проходят по пути от корня вниз.
+    При ожидаемой высоте O(log n) операции занимают O(log n),
+    при вырождении дерева в цепочку — O(n)
     """
 
     def __init__(self) -> None:
@@ -46,13 +49,36 @@ class BST:
 
     def insert(self, key: int) -> None:
         """Вставка ключа; повторная вставка существующего ключа игнорируется."""
-        # TODO: спуск от корня до свободной позиции с сохранением инварианта
-        raise NotImplementedError
+        if self.root is None:
+            self.root = Node(key)
+            return 
+        current = self.root
+        while True:
+            if key < current.key:
+                if current.left is None:
+                    current.left = Node(key)
+                    return
+                current = current.left
+            elif key > current.key: 
+                if current.right is None:
+                    current.right = Node(key)
+                    return
+                current = current.right
+            else: 
+                return 
 
     def search(self, key: int) -> bool:
         """Возвращает True, если ключ есть в дереве."""
-        # TODO: спуск от корня со сравнением ключей
-        raise NotImplementedError
+        current = self.root
+        while current is not None:
+            if key == current.key:
+                return True
+            if key > current.key:
+                current = current.right
+            else: 
+                current = current.left
+        return False
+
 
     def delete(self, key: int) -> None:
         """Удаление ключа. Обработать три случая:
@@ -63,30 +89,98 @@ class BST:
            поддерева) и удалить преемника из правого поддерева.
         Отсутствующий ключ игнорируется.
         """
-        # TODO: реализовать все три случая
-        raise NotImplementedError
+        current = self.root
+        parent = None
+
+        while current is not None and current.key != key:
+            parent = current
+            if key < current.key:
+                current = current.left
+            else: 
+                current = current.right
+
+        if current is None:
+            return
+        if current.left is None:
+            replacement = current.right
+        elif current.right is None:
+            replacement = current.left
+
+        else:
+            successor_parent = current
+            successor = current.right
+
+            while successor.left is not None:
+                successor_parent = successor
+                successor = successor.left
+            current.key = successor.key
+            parent = successor_parent
+            current = successor
+            replacement = successor.right
+
+        if parent is None:
+            self.root = replacement
+        elif parent.left is current:
+            parent.left = replacement
+        else:
+            parent.right = replacement
 
     # -- Обходы --------------------------------------------------------------
 
     def in_order(self) -> list[int]:
         """Симметричный обход (лево — узел — право): рекурсивно."""
-        # TODO: для корректного BST результат — возрастающая последовательность
-        raise NotImplementedError
+        result = []
+        def walk(node):
+            if node is None:
+                return
+            walk(node.left)
+            result.append(node.key)
+            walk(node.right)
+        walk(self.root)
+        return result
+
 
     def pre_order(self) -> list[int]:
         """Прямой обход (узел — лево — право): рекурсивно."""
-        # TODO
-        raise NotImplementedError
+        result = []
+        def walk(node):
+            if node is None:
+                return
+            result.append(node.key)
+            walk(node.left)
+            walk(node.right)
+        walk(self.root)
+        return result
 
     def post_order(self) -> list[int]:
         """Обратный обход (лево — право — узел): рекурсивно."""
-        # TODO
-        raise NotImplementedError
+        result = []
+        def walk(node):
+            if node is None:
+                return
+            walk(node.left)
+            walk(node.right)
+            result.append(node.key)
+        walk(self.root)
+        return result
+
+
+            
 
     def level_order(self) -> list[int]:
         """Обход в ширину по уровням: итеративно через очередь (deque)."""
-        # TODO: использовать collections.deque, без рекурсии
-        raise NotImplementedError
+        result = []
+        if self.root is None:
+            return result
+        queue = deque([self.root])
+        while queue:
+            node = queue.popleft()
+            result.append(node.key)
+            if node.left is not None:
+                queue.append(node.left)
+            if node.right is not None:
+                queue.append(node.right)
+        return result
 
     # -- Характеристики дерева ----------------------------------------------
 
@@ -95,13 +189,23 @@ class BST:
 
         Пустое дерево имеет высоту -1, дерево из одного узла — 0.
         """
-        # TODO
-        raise NotImplementedError
+        def measure(node):
+            if node is None:
+                return -1
+            left_height = measure(node.left)
+            right_height = measure(node.right)
+            return 1 + max(left_height, right_height)
+        return measure(self.root)
 
     def size(self) -> int:
         """Число узлов в дереве."""
-        # TODO
-        raise NotImplementedError
+        def count(node):
+            if node is None:
+                return 0
+
+            return 1 + count(node.right) + count(node.left)
+
+        return count(self.root)
 
 
 # ---------------------------------------------------------------------------

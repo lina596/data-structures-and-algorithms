@@ -70,13 +70,13 @@ def array_sum(a: list[int]) -> int:
 
 
 def array_max(a: list[int]) -> int:
-    """Максимум массива (массив непуст). Ожидаемая сложность: TODO."""
+    """Максимум массива (массив непуст). Ожидаемая сложность: """
     if not a:
         raise ValueError("array_max: массив пуст")
     m = a[0]
-    for num in a[1:]:
-        if num > m:
-            m = num
+    for i in range(1, len(a)):
+        if a[i] > m:
+            m = a[i]
     return m
 
 
@@ -206,8 +206,25 @@ def self_check() -> None:
         x, n = rng.randint(2, 50), rng.randint(0, 64)
         assert binary_pow(x, n, mod=POW_MOD) == pow(x, n, POW_MOD)
 
-    # TODO: добавить собственные проверки инвариантов и описать их в отчёте
-    # (например: count_equal_pairs на массиве из попарно различных элементов = 0).
+    # === Собственные проверки инвариантов ===
+    
+    # 1. count_equal_pairs: все элементы уникальны -> 0 пар
+    assert count_equal_pairs([1, 2, 3, 4, 5]) == 0
+    
+    # 2. count_equal_pairs: все N элементов одинаковые -> N * (N - 1) // 2 пар
+    assert count_equal_pairs([7, 7, 7, 7]) == 6  # 4 * 3 / 2 = 6
+    
+    # 3. array_max: максимум не меняется при развороте массива (реверсе)
+    test_arr = [10, -5, 42, 7]
+    assert array_max(test_arr) == array_max(test_arr[::-1])
+    
+    # 4. array_sum: сумма массива из N одинаковых элементов X равна N * X
+    assert array_sum([5, 5, 5, 5, 5]) == 25
+    
+    # 5. binary_pow: 1 в любой степени равно 1
+    assert binary_pow(1, 999) == 1
+    assert binary_pow(1, 999, mod=100) == 1
+
     print("self_check: OK")
 
 
@@ -354,6 +371,9 @@ def main() -> None:
         print(f"  {name:20s} {log_log_slope(results[name]):.3f}")
     # TODO: сопоставить наклоны с аналитическими оценками из отчёта
     # и объяснить расхождения (константы, кэш, накладные расходы интерпретатора).
+    "Линейные оси для зависимости t от log 2 n выбраны, чтобы наглядно продемонстрировать"
+    "линейный рост времени от количества итераций (бит). В осях log-log график log(logn)"
+    "не позволил бы визуально подтвердить асимптотику"
 
     plot_results(results, args.out)
 
